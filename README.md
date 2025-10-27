@@ -14,3 +14,20 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+## Deployment & Environment variables
+
+Important notes for deploying this Vite + React app (works on Vercel, Netlify, GitHub Pages with Vite build):
+
+- Do NOT commit any `.env` files. This repo's `.gitignore` now excludes `.env` and `.env.*` files.
+- Clerk keys:
+	- For the client (publishable) key set an environment variable named `VITE_CLERK_PUBLISHABLE_KEY` in your deployment provider.
+	- For server-side secrets (Clerk secret key) set `CLERK_SECRET_KEY` in your deployment provider's secret/env settings.
+	- This project will also try `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` as a fallback if present during build, but the recommended name for Vite is `VITE_CLERK_PUBLISHABLE_KEY`.
+
+- Example (Vercel): Add `VITE_CLERK_PUBLISHABLE_KEY` to the Project > Settings > Environment Variables (for Production). Add `CLERK_SECRET_KEY` under Environment Variables / Secrets for server-side usage.
+
+- When deploying to GitHub Pages, ensure you build the app (`npm run build`) and publish the `dist` folder. Relative asset paths were updated (no leading `/`) so the build output will work when served from a subpath.
+
+If you need help adding the env variables to a specific provider, tell me which one and I can provide step-by-step instructions.
