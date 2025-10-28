@@ -1,8 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { assets } from '../src/assets/assets';
-import { useClerk,UserButton } from '@clerk/clerk-react';
-   
+    
 
 
 const Navbar = () => {
@@ -17,8 +16,7 @@ const Navbar = () => {
 
     const [isScrolled, setIsScrolled] = React.useState(false);
     const [isMenuOpen, setIsMenuOpen] = React.useState(false);
-    const {openSignIn} = useClerk();
- 
+  
     React.useEffect(() => {
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 0);
@@ -54,9 +52,10 @@ const Navbar = () => {
                         <circle cx="11" cy="11" r="8" />
                         <line x1="21" y1="21" x2="16.65" y2="16.65" />
                     </svg>
-                    <button onClick={openSignIn} className={`cursor-pointer px-8 py-2.5 rounded-full ml-4 transition-all duration-500 ${isScrolled ? "text-white bg-black" : "bg-black text-white"}`}>
+                    <Link to="/Login">
+                    <button   className={`cursor-pointer px-8 py-2.5 rounded-full ml-4 transition-all duration-500 ${isScrolled ? "text-white bg-black" : "bg-black text-white"}`}>
                         Login
-                    </button>
+                    </button></Link>
                 </div>
 
                 {/* Mobile Menu Button */}
@@ -86,10 +85,10 @@ const Navbar = () => {
                     <button className="border px-4 py-1 text-sm font-light rounded-full cursor-pointer transition-all">
                         New Launch
                     </button>
-
-                    <button onClick={openSignIn} className="bg-black text-white px-8 py-2.5 rounded-full transition-all duration-500">
+<Link to="/Login">
+                    <button   className="bg-black text-white px-8 py-2.5 rounded-full transition-all duration-500">
                         Login
-                    </button>
+                    </button></Link>
                 </div>
             </nav>
         </div>

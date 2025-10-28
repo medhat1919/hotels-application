@@ -5,6 +5,7 @@ import Home from './Pages/Home.jsx'
 import Rooms from './Pages/Rooms.jsx'
 import Footer from '../Components/Footer.jsx'
 import RoomsDetail from './Pages/RoomsDetail.jsx'
+import Login from './Pages/Login.jsx'
 
 const App = () => {
   return (
@@ -15,6 +16,7 @@ const App = () => {
  <Route path='/' element={<Home/>}/> 
  <Route path='/rooms' element={<Rooms/>}/> 
  <Route path='/rooms/:id' element={<RoomsDetail/>}/> 
+ <Route path='/Login' element={<Login/>}/>
 </Routes>
 </div>
 <Footer />
