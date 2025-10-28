@@ -1,11 +1,12 @@
 import React from 'react'
-
+import googleLogo from '/googleLogo.svg'
+import leftSideImage from '/leftSideImage.png'
 const Login = () => {
   return (
 
     <div class="flex h-[700px] w-full">
     <div class="w-full hidden md:inline-block">
-        <img className=' h-[700px]  object-cover object-center' src="/leftSideImage.png" alt="" />
+        <img className=' h-[700px]  object-cover object-center' src={leftSideImage} alt="" />
     </div>
 
     <div class="w-full flex flex-col items-center justify-center">
@@ -15,7 +16,7 @@ const Login = () => {
             <p class="text-sm text-gray-500/90 mt-3">Welcome back! Please sign in to continue</p>
 
             <button type="button" class="w-full mt-8 bg-gray-500/10 flex items-center justify-center h-12 rounded-full">
-         <img src="/googleLogo.svg" alt="" />
+         <img src={googleLogo} alt="" />
              </button>
 
             <div class="flex items-center gap-4 w-full my-5">

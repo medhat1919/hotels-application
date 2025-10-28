@@ -1,10 +1,11 @@
 import React from 'react'
+import heroImage from '../src/assets/heroImage.png'
 
 const Hero = () => {
   return (
-    <div className='h-screen w-screen   bg-cover bg-center bg-no-repeat bg-[url("/src/assets/heroimage.png")] flex '> 
+    <div className='h-screen w-screen   bg-cover bg-center bg-no-repeat flex ' style={{ backgroundImage: `url(${heroImage})` }}>
    
-    <div className='flex flex-col justify-center mt-10 ml-5 md:mt-0 ml-0 md:ml-[120px]'>
+    <div className='flex flex-col justify-center mt-10 ml-5 md:mt-0 md:ml-[120px]'>
         <p className='p-3 bg-sky-500/50 rounded-full  w-fit text-amber-50 '>The Ultimate Hotel Experience
 </p>
     <h1 className=' w-[610px] text-white lg:text-6xl font-bold mt-3'>Discover Your Perfect Gateway Destination    </h1>
